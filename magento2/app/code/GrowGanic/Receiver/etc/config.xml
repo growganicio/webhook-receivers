@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+  GrowGanic for Magento 2
+  Copyright (C) 2026 CERION SRLS. GNU General Public License version 2 or later; see LICENSE.
+
+  The defaults of Stores, Configuration, GrowGanic, Articles. The key and the signing secret are
+  empty until the shop's owner fills them in there (or with bin/magento config:set).
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <growganic>
+            <connection>
+                <key></key>
+                <secret></secret>
+                <section>guides</section>
+                <review>0</review>
+            </connection>
+        </growganic>
+    </default>
+</config>

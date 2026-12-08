@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>plg_system_growganic</name>
+    <author>GrowGanic</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 CERION SRLS</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE</license>
+    <authorEmail>hey@growganic.io</authorEmail>
+    <authorUrl>https://growganic.io</authorUrl>
+    <version>1.1.0</version>
+    <description>PLG_SYSTEM_GROWGANIC_XML_DESCRIPTION</description>
+    <namespace path="src">GrowGanic\Plugin\System\Growganic</namespace>
+    <scriptfile>script.php</scriptfile>
+    <files>
+        <folder plugin="growganic">services</folder>
+        <folder>src</folder>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_system_growganic.ini</language>
+        <language tag="en-GB">en-GB/plg_system_growganic.sys.ini</language>
+        <language tag="fr-FR">fr-FR/plg_system_growganic.ini</language>
+        <language tag="fr-FR">fr-FR/plg_system_growganic.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic" addfieldprefix="GrowGanic\Plugin\System\Growganic\Field">
+                <field
+                    name="address"
+                    type="growganicaddress"
+                    label="PLG_SYSTEM_GROWGANIC_ADDRESS_LABEL"
+                    description="PLG_SYSTEM_GROWGANIC_ADDRESS_DESC"
+                />
+                <field
+                    name="key"
+                    type="text"
+                    label="PLG_SYSTEM_GROWGANIC_KEY_LABEL"
+                    description="PLG_SYSTEM_GROWGANIC_KEY_DESC"
+                    readonly="true"
+                    size="50"
+                />
+                <field
+                    name="secret"
+                    type="text"
+                    label="PLG_SYSTEM_GROWGANIC_SECRET_LABEL"
+                    description="PLG_SYSTEM_GROWGANIC_SECRET_DESC"
+                    size="50"
+                />
+                <field
+                    name="catid"
+                    type="category"
+                    extension="com_content"
+                    label="PLG_SYSTEM_GROWGANIC_CATEGORY_LABEL"
+                    description="PLG_SYSTEM_GROWGANIC_CATEGORY_DESC"
+                    default=""
+                >
+                    <option value="">JOPTION_SELECT_CATEGORY</option>
+                </field>
+                <field
+                    name="state"
+                    type="list"
+                    label="PLG_SYSTEM_GROWGANIC_STATE_LABEL"
+                    description="PLG_SYSTEM_GROWGANIC_STATE_DESC"
+                    default="1"
+                >
+                    <option value="1">PLG_SYSTEM_GROWGANIC_STATE_PUBLISHED</option>
+                    <option value="0">PLG_SYSTEM_GROWGANIC_STATE_UNPUBLISHED</option>
+                </field>
+                <field
+                    name="author"
+                    type="user"
+                    label="PLG_SYSTEM_GROWGANIC_AUTHOR_LABEL"
+                    description="PLG_SYSTEM_GROWGANIC_AUTHOR_DESC"
+                />
+                <field
+                    name="copy_image"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    label="PLG_SYSTEM_GROWGANIC_IMAGE_LABEL"
+                    description="PLG_SYSTEM_GROWGANIC_IMAGE_DESC"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

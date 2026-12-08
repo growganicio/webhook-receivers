@@ -1,0 +1,25 @@
+{
+  "name": "growganic-webhook-receivers",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Open-source receivers that save GrowGanic articles as a site's own posts, through GrowGanic's signed webhook.",
+  "license": "GPL-2.0-or-later",
+  "author": "The GrowGanic Team <hey@growganic.io> (https://growganic.io)",
+  "homepage": "https://growganic.io/docs/webhooks",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "test": "node scripts/test-all.mjs",
+    "test:node": "node --test node/test/receiver.test.mjs",
+    "test:php": "node php/test/run.mjs",
+    "test:brilliant-directories": "node brilliant-directories/test/run.mjs",
+    "test:magento2": "node scripts/test-all.mjs magento2",
+    "test:joomla": "node scripts/test-all.mjs joomla",
+    "test:mutate": "node xenforo/test/mutate.mjs",
+    "test:xenforo": "node xenforo/test/run.mjs",
+    "build": "node scripts/build-all.mjs"
+  }
+}

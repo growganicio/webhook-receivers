@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!--
+  GrowGanic for Magento 2
+  Copyright (C) 2026 CERION SRLS. GNU General Public License version 2 or later; see LICENSE.
+
+  Stores, Configuration, GrowGanic, Articles.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="growganic" translate="label" sortOrder="900">
+            <label>GrowGanic</label>
+        </tab>
+        <section id="growganic" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+            <class>separator-top</class>
+            <label>Articles</label>
+            <tab>growganic</tab>
+            <resource>GrowGanic_Receiver::config</resource>
+            <group id="connection" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Connection</label>
+                <comment><![CDATA[GrowGanic saves each article it writes for this shop as a CMS page. In GrowGanic, open Site, then Publishing, then All platforms and connections, and choose Custom Integration. Under <strong>Endpoint URL</strong> paste your shop's address followed by <code>/growganic/receive?key=</code> and the key below; under <strong>Signing secret</strong> paste the signing secret below. Then click <strong>Connect and test</strong>.]]></comment>
+                <field id="key" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Key</label>
+                    <comment>At least 16 letters and digits, made up for this shop (for example the output of: openssl rand -hex 20). Only a request whose address carries it is accepted.</comment>
+                    <validate>validate-alphanum validate-length minimum-length-16</validate>
+                </field>
+                <field id="secret" translate="label comment" type="obscure" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Signing secret</label>
+                    <comment>At least 16 letters and digits, different from the key. Paste the same value under Signing secret in GrowGanic: every request must carry GrowGanic's signature made with it, at most 5 minutes earlier. Stored encrypted.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+                <field id="section" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Address section</label>
+                    <comment>The articles live at your shop's address, then this section, then the article: for example /guides/how-to-choose.html. Changing it later moves only new articles.</comment>
+                </field>
+                <field id="review" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>New articles wait for review</label>
+                    <comment>Yes: each new article arrives as a disabled CMS page and goes live when you enable it under Content, Pages. No: live as soon as it arrives.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

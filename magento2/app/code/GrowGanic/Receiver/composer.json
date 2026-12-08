@@ -1,0 +1,30 @@
+{
+    "name": "growganic/module-receiver",
+    "description": "Saves the articles GrowGanic writes for your shop as CMS pages.",
+    "type": "magento2-module",
+    "version": "1.1.0",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/growganicio/webhook-receivers",
+    "authors": [
+        {
+            "name": "The GrowGanic Team",
+            "email": "hey@growganic.io",
+            "homepage": "https://growganic.io"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "magento/framework": "*",
+        "magento/module-cms": "*",
+        "magento/module-config": "*",
+        "magento/module-store": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "GrowGanic\\Receiver\\": ""
+        }
+    }
+}

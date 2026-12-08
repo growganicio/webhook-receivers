@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+  GrowGanic for Magento 2
+  Copyright (C) 2026 CERION SRLS. GNU General Public License version 2 or later; see LICENSE.
+
+  The one address GrowGanic calls: <shop>/growganic/receive?key=<key>
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route id="growganic" frontName="growganic">
+            <module name="GrowGanic_Receiver"/>
+        </route>
+    </router>
+</config>

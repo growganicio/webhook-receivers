@@ -1,0 +1,15 @@
+# Built packages (make them with each folder's build.mjs)
+*.zip
+dist/
+
+# Per-site packages and their private records never belong in the repository
+*.receiver.json
+for-site/
+
+# Local test environments
+.work/
+.proof/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
